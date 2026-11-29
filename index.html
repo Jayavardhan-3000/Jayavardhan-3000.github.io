@@ -127,7 +127,7 @@ h3{margin:0;font:700 clamp(1.3rem,2.4vw,1.7rem)/1.2 var(--disp);letter-spacing:-
 .win:first-child{border-top:1px solid var(--line)}.win .num{color:var(--c);font-size:clamp(2.6rem,5vw,3.8rem)}
 .ed{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;padding:26px 14px;border-bottom:1px solid var(--line);border-radius:18px}
 .ed:first-child{border-top:1px solid var(--line)}.ed .num{font-size:2.4rem}
-.mail{display:block;font:800 clamp(1.5rem,5.2vw,3.7rem)/1.1 var(--disp);letter-spacing:-.035em;text-decoration:none;word-break:break-word;margin:1.2rem 0 2rem;transition:color .25s}.mail:hover{color:var(--c)}
+.mail{display:block;font:800 clamp(1.5rem,5.2vw,3.7rem)/1.1 var(--disp);letter-spacing:-.035em;text-decoration:none;word-break:break-word;margin:1.2rem 0 2rem;transition:color .25s}.mail:hover{color:var(--c)}button.mail{background:none;border:0;padding:0;color:inherit;text-align:left;cursor:copy;max-width:100%}
 footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 
 .abt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);align-items:center}
@@ -257,7 +257,7 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 
 <section class="sec last" id="contact" style="--c:var(--c7)"><header class="sh2"><span class="ico" data-i="contact"></span><h2>Let’s talk</h2></header><div class="bd">
 <p class="stmt">Open to internships and collaborations in AI and software engineering.</p>
-<a class="mail" href="mailto:vallejayavardhan@gmail.com?subject=Hello%20from%20your%20portfolio">vallejayavardhan@gmail.com</a>
+<button type="button" class="mail" id="mail" aria-label="Copy email address">vallejayavardhan@gmail.com</button>
 <div class="cta" style="animation:none;margin:0"><a class="btn p" href="Valle_Jayavardhan_Resume.pdf" target="_blank" rel="noopener">View resume</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=vallejayavardhan@gmail.com&su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Open in Gmail</a><a class="btn" href="https://linkedin.com/in/jayavardhan-valle" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Jayavardhan-3000" target="_blank" rel="noopener">GitHub</a><a class="btn" href="tel:+919492540568">+91 9492540568</a></div>
 <form class="cf" id="cf" novalidate>
 <h3>Send me a message</h3><p class="meta">Write your subject and message below and it lands straight in my inbox.</p>
@@ -355,6 +355,7 @@ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 /* copy */
 $('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('vallejayavardhan@gmail.com');b.textContent='Email copied'}catch(x){b.textContent='Press and hold the address'}setTimeout(()=>b.textContent='Copy email',2200)};
 
+$('mail').onclick=()=>$('copy').click();
 /* contact form: sends through FormSubmit, falls back to the visitor's own email app */
 const cf=$('cf'),EP='https://formsubmit.co/ajax/vallejayavardhan@gmail.com';
 cf.addEventListener('submit',async e=>{e.preventDefault();if(!cf.reportValidity())return;const d=Object.fromEntries(new FormData(cf));if(d._honey)return;const b=$('cfb'),s=$('cfs');b.disabled=true;s.style.color='';s.textContent='Sending...';
