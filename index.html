@@ -258,7 +258,7 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 <section class="sec last" id="contact" style="--c:var(--c7)"><header class="sh2"><span class="ico" data-i="contact"></span><h2>Let’s talk</h2></header><div class="bd">
 <p class="stmt">Open to internships and collaborations in AI and software engineering.</p>
 <button type="button" class="mail" id="mail" aria-label="Copy email address">vallejayavardhan@gmail.com</button>
-<div class="cta" style="animation:none;margin:0"><a class="btn p" href="Valle_Jayavardhan_Resume.pdf" target="_blank" rel="noopener">View resume</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=vallejayavardhan@gmail.com&su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Open in Gmail</a><a class="btn" href="https://linkedin.com/in/jayavardhan-valle" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Jayavardhan-3000" target="_blank" rel="noopener">GitHub</a><a class="btn" href="tel:+919492540568">+91 9492540568</a></div>
+<div class="cta" style="animation:none;margin:0"><a class="btn p" href="Valle_Jayavardhan_Resume.pdf" target="_blank" rel="noopener">View resume</a><a class="btn" href="https://linkedin.com/in/jayavardhan-valle" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Jayavardhan-3000" target="_blank" rel="noopener">GitHub</a><a class="btn" href="tel:+919492540568">+91 9492540568</a></div>
 <form class="cf" id="cf" novalidate>
 <h3>Send me a message</h3><p class="meta">Write your subject and message below and it lands straight in my inbox.</p>
 <div class="cf2"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label></div>
@@ -353,9 +353,9 @@ document.querySelectorAll('.cu').forEach(e=>co.observe(e));
 
 const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');bo.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('.bar').forEach(e=>bo.observe(e));
 /* copy */
-$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('vallejayavardhan@gmail.com');b.textContent='Email copied'}catch(x){b.textContent='Press and hold the address'}setTimeout(()=>b.textContent='Copy email',2200)};
+$('mail').onclick=async()=>{const b=$('mail'),t='vallejayavardhan@gmail.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(y){}a.remove()}
+b.textContent=ok?'Email copied':t;setTimeout(()=>b.textContent=t,1800)};
 
-$('mail').onclick=()=>$('copy').click();
 /* contact form: sends through FormSubmit, falls back to the visitor's own email app */
 const cf=$('cf'),EP='https://formsubmit.co/ajax/vallejayavardhan@gmail.com';
 cf.addEventListener('submit',async e=>{e.preventDefault();if(!cf.reportValidity())return;const d=Object.fromEntries(new FormData(cf));if(d._honey)return;const b=$('cfb'),s=$('cfs');b.disabled=true;s.style.color='';s.textContent='Sending...';
