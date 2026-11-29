@@ -128,6 +128,12 @@ h3{margin:0;font:700 clamp(1.3rem,2.4vw,1.7rem)/1.2 var(--disp);letter-spacing:-
 .ed{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;padding:26px 14px;border-bottom:1px solid var(--line);border-radius:18px}
 .ed:first-child{border-top:1px solid var(--line)}.ed .num{font-size:2.4rem}
 .mail{display:block;font:800 clamp(1.5rem,5.2vw,3.7rem)/1.1 var(--disp);letter-spacing:-.035em;text-decoration:none;word-break:break-word;margin:1.2rem 0 2rem;transition:color .25s}.mail:hover{color:var(--c)}button.mail{background:none;border:0;padding:0;color:inherit;text-align:left;cursor:copy;max-width:100%}
+.mw{position:relative;margin:3.6rem 0 2rem}.mw .mail{margin:0}.mail.ok{color:var(--c)}
+.cp{position:absolute;left:0;top:-46px;display:flex;align-items:center;gap:7px;padding:6px 15px 6px 11px;border-radius:999px;background:var(--c);color:var(--core);font:600 .86rem var(--body);box-shadow:0 10px 26px -8px var(--c);opacity:0;transform:translateY(12px) scale(.85);pointer-events:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.cp.on{opacity:1;transform:none}
+.cp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.cp.on svg{stroke-dashoffset:0;transition:stroke-dashoffset .4s .12s ease-out}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 
 .abt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);align-items:center}
@@ -151,15 +157,6 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 #lbx:hover{background:var(--glow)}
 .btn.rs{border-color:color-mix(in srgb,var(--glow) 60%,transparent)}
 .btn:disabled{opacity:.6;cursor:wait}
-.cf{margin-top:3rem;max-width:780px;padding:clamp(22px,4vw,40px);border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 8%,var(--surf)),var(--surf) 60%)}
-.cf h3{margin-bottom:4px}.cf .meta{margin:0 0 1.5rem}
-.cf label{display:block;margin-bottom:16px;font-size:.9rem;font-weight:500;color:var(--mute)}
-.cf input,.cf textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font:400 1rem var(--body);transition:border-color .2s,box-shadow .2s}
-.cf textarea{resize:vertical;min-height:150px}
-.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
-.cf2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.cfr{display:flex;flex-wrap:wrap;align-items:center;gap:14px}#cfs{font-size:.93rem}
-@media(max-width:820px){.cf2{grid-template-columns:1fr}}
 @media(max-width:820px){.abt{grid-template-columns:1fr}.pic{max-width:300px;order:-1}.zoom{aspect-ratio:4/3}}
 @media(max-width:820px){
 .hero{grid-template-columns:1fr;gap:0;padding-top:96px}#anc{width:min(80vw,340px);margin-top:28px}
@@ -257,16 +254,8 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 
 <section class="sec last" id="contact" style="--c:var(--c7)"><header class="sh2"><span class="ico" data-i="contact"></span><h2>Let’s talk</h2></header><div class="bd">
 <p class="stmt">Open to internships and collaborations in AI and software engineering.</p>
-<button type="button" class="mail" id="mail" aria-label="Copy email address">vallejayavardhan@gmail.com</button>
+<div class="mw"><button type="button" class="mail" id="mail" aria-label="Copy email address">vallejayavardhan@gmail.com</button><span class="cp" id="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span id="cpt">Copied</span></span><span class="sr" id="srs" aria-live="polite"></span></div>
 <div class="cta" style="animation:none;margin:0"><a class="btn p" href="Valle_Jayavardhan_Resume.pdf" target="_blank" rel="noopener">View resume</a><a class="btn" href="https://linkedin.com/in/jayavardhan-valle" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Jayavardhan-3000" target="_blank" rel="noopener">GitHub</a><a class="btn" href="tel:+919492540568">+91 9492540568</a></div>
-<form class="cf" id="cf" novalidate>
-<h3>Send me a message</h3><p class="meta">Write your subject and message below and it lands straight in my inbox.</p>
-<div class="cf2"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label></div>
-<label>Subject<input name="subject" required></label>
-<label>Message<textarea name="message" rows="6" required></textarea></label>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-<div class="cfr"><button class="btn p" type="submit" id="cfb">Send message</button><span id="cfs" role="status" aria-live="polite"></span></div>
-</form>
 </div></section>
 <footer>© 2026 Valle Jayavardhan</footer>
 </main>
@@ -353,15 +342,12 @@ document.querySelectorAll('.cu').forEach(e=>co.observe(e));
 
 const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');bo.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('.bar').forEach(e=>bo.observe(e));
 /* copy */
-$('mail').onclick=async()=>{const b=$('mail'),t='vallejayavardhan@gmail.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(y){}a.remove()}
-b.textContent=ok?'Email copied':t;setTimeout(()=>b.textContent=t,1800)};
+let cpt;$('mail').onclick=async()=>{const t='vallejayavardhan@gmail.com',m=$('mail'),c=$('cp');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(y){}a.remove()}
+if(!ok){const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+$('cpt').textContent=ok?'Copied':'Selected, press copy';$('srs').textContent=ok?'Email copied':'Email selected';
+clearTimeout(cpt);c.classList.remove('on');void c.offsetWidth;c.classList.add('on');m.classList.add('ok');
+cpt=setTimeout(()=>{c.classList.remove('on');m.classList.remove('ok');$('srs').textContent=''},1800)};
 
-/* contact form: sends through FormSubmit, falls back to the visitor's own email app */
-const cf=$('cf'),EP='https://formsubmit.co/ajax/vallejayavardhan@gmail.com';
-cf.addEventListener('submit',async e=>{e.preventDefault();if(!cf.reportValidity())return;const d=Object.fromEntries(new FormData(cf));if(d._honey)return;const b=$('cfb'),s=$('cfs');b.disabled=true;s.style.color='';s.textContent='Sending...';
-try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,subject:d.subject,message:d.message,_subject:'Portfolio message: '+d.subject,_template:'table'})});const j=await r.json();if(r.ok&&String(j.success)==='true'){cf.reset();s.style.color='var(--c3)';s.textContent='Sent. Thank you, I will reply soon.'}else throw 0}
-catch(x){s.style.color='var(--c6)';s.textContent='Could not send, opening your email app instead.';setTimeout(()=>{location.href='mailto:vallejayavardhan@gmail.com?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.message+'\n\nFrom: '+d.name+' ('+d.email+')')},900)}
-b.disabled=false});
 /* proof viewer + portrait tilt */
 const lb=$('lb'),zm=$('zoom');let back=null;
 const shut=()=>{lb.hidden=true;document.body.style.overflow='';back&&back.focus()};
