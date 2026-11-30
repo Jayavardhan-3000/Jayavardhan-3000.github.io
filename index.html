@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Valle Jayavardhan | Software and AI Engineer"><meta name="twitter:description" content="Valle Jayavardhan is a software and AI engineer and CS undergraduate. Built a custom RAG engine, fine-tuned Mistral-7B, led a college tech chapter, and shipped 21 automations at Crawlii."><meta name="twitter:image" content="https://jayavardhan-3000.github.io/share-preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 @property --glow{syntax:'<color>';inherits:true;initial-value:#6a56e6}
 :root{--sp:20%;--bg:#f5f6fb;--ink:#12142b;--mute:#5a6085;--line:rgba(25,30,90,.13);--surf:rgba(255,255,255,.72);--core:#fff;
@@ -44,15 +44,18 @@ a{color:inherit}p{margin:0 0 1rem}b{font-weight:600}
 .st0{margin-top:2.4rem;font-size:.9rem;color:var(--mute);animation:rise .9s .54s both}
 .st0:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c3);margin-right:10px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c3) 25%,transparent)}
 #anc{width:min(100%,460px);aspect-ratio:1;justify-self:center;position:relative}
-#anc small{position:absolute;left:0;right:0;bottom:-38px;text-align:center;color:var(--mute);font-size:.85rem}
+#anc small{position:absolute;left:0;right:0;bottom:-38px;text-align:center;color:var(--mute);font-size:.85rem;transition:opacity .35s,transform .35s}
+#anc.sc small{opacity:0;transform:translateY(8px)}
 .btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .95rem var(--body);text-decoration:none;cursor:pointer;transition:all .22s}
 .btn:hover{border-color:var(--c,var(--glow));transform:translateY(-2px);background:color-mix(in srgb,var(--c,var(--glow)) 14%,transparent)}
 .btn.p{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}.btn.p:hover{background:var(--glow);border-color:var(--glow);color:var(--core)}
 
 /* wheel */
-#dial{position:fixed;left:0;top:0;width:320px;height:320px;z-index:40;transition:transform .4s cubic-bezier(.2,.7,.2,1);perspective:900px;touch-action:manipulation}
+#dial{position:fixed;left:0;top:0;width:320px;height:320px;z-index:40;transition:transform .4s cubic-bezier(.2,.7,.2,1);perspective:900px;touch-action:manipulation;will-change:transform}
 #tilt{width:100%;height:100%;transition:transform .25s ease-out}
-#dial svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 26px 40px rgba(0,0,0,.28))}
+#dial svg{width:100%;height:100%;overflow:visible;position:relative}
+#dial:before{content:"";position:absolute;inset:14px;border-radius:50%;box-shadow:0 28px 54px -6px rgba(0,0,0,.3);pointer-events:none}
+#dial.dk:not(.open) .tk{animation-play-state:paused}
 #dial{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#dial.dk{touch-action:none}
 .h2{display:none}@media(hover:none){.h1{display:none}.h2{display:inline}}
 .wg{pointer-events:none;transition:transform .32s cubic-bezier(.2,.9,.3,1.35)}
@@ -158,8 +161,11 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 .btn.rs{border-color:color-mix(in srgb,var(--glow) 60%,transparent)}
 .btn:disabled{opacity:.6;cursor:wait}
 @media(max-width:820px){.abt{grid-template-columns:1fr}.pic{max-width:300px;order:-1}.zoom{aspect-ratio:4/3}}
+@media(hover:none){.aur:after{display:none}}
+button,.btn,a,.pb{-webkit-tap-highlight-color:transparent}.btn,.pb,#theme,.zoom{touch-action:manipulation}
+@media(max-width:560px){#theme{padding:0;width:42px;justify-content:center}#theme span{display:none}.hero{padding-bottom:60px}}
 @media(max-width:820px){
-.hero{grid-template-columns:1fr;gap:0;padding-top:96px}#anc{width:min(80vw,340px);margin-top:28px}
+.hero{grid-template-columns:1fr;gap:0;padding-top:84px}#anc{width:min(76vw,320px);margin-top:4px}.st0{margin-top:1.3rem}.cta{margin-top:1.4rem}.sub{margin-top:1.1rem}
 .sec{padding-top:96px}.rw{grid-template-columns:1fr 24px;gap:4px 12px}.rw span{grid-column:1}.rw em{grid-row:1;grid-column:2}
 .sk,.win,.ed{grid-template-columns:1fr;gap:8px}.pipe{grid-template-columns:repeat(2,1fr);gap:18px 0}.pipe:before,.pipe:after{display:none}.stats div+div{padding-left:1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
@@ -182,9 +188,9 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 
 <main>
 <section class="sec" id="about" style="--c:var(--c1)"><header class="sh2"><span class="ico" data-i="about"></span><h2>About</h2></header><div class="bd">
-<div class="abt"><div><p class="stmt">I enjoy building software that holds up under real constraints, from data structures and backend services to retrieval systems and AI agents.</p>
+<div class="abt"><div><p class="stmt">I enjoy designing systems that hold up under real constraints, from backend services and APIs to retrieval engines and AI agents.</p>
 <p class="body">I care about clean, reliable systems: keeping latency low, grounding outputs in real context, and turning ideas into software people can actually use.</p></div>
-<figure class="pic" id="pic"><img src="photo.jpg" alt="Portrait of Valle Jayavardhan" width="720" height="653"></figure></div>
+<figure class="pic" id="pic"><img src="photo.jpg" alt="Portrait of Valle Jayavardhan" width="720" height="653" loading="lazy" decoding="async"></figure></div>
 <div class="stats"><div><span class="num cu">9.23</span><span>CGPA, B.Tech CSE</span></div><div><span class="num cu">21</span><span>client AI automations shipped</span></div><div><span class="num cu">165</span><span>LeetCode problems solved</span></div><div><span class="num cu">216</span><span>people at my flagship event</span></div></div>
 </div></section>
 
@@ -201,7 +207,7 @@ footer{padding:0 0 70px;text-align:center;color:var(--mute);font-size:.85rem}
 <button class="pb" role="tab" data-d="<b>0.4 to 0.8 s to first token.</b> The LLM streams a grounded answer built from query-aware assembled context.">Streaming LLM</button></div>
 <p id="pd"></p>
 <ul class="pts"><li><b>Structure-aware ingestion:</b> hierarchical chunking, recursive fallback splitting, deterministic chunk hashing, metadata enrichment, Mermaid artifact retrieval, deduplication.</li></ul>
-<figure class="proof"><button class="zoom" id="zoom" aria-label="Open the LOTUS architecture diagram full size"><img src="architecture.webp" alt="LOTUS architecture diagram: offline ingestion and indexing with parsing, chunking, embeddings and a FAISS index; online hybrid retrieval with semantic, BM25 and Mermaid retrievers, reciprocal rank fusion and cross encoder reranking; then context building and streamed generation." width="1929" height="1525" loading="lazy"><span>View the full architecture</span></button>
+<figure class="proof"><button class="zoom" id="zoom" aria-label="Open the LOTUS architecture diagram full size"><img src="architecture.webp" alt="LOTUS architecture diagram: offline ingestion and indexing with parsing, chunking, embeddings and a FAISS index; online hybrid retrieval with semantic, BM25 and Mermaid retrievers, reciprocal rank fusion and cross encoder reranking; then context building and streamed generation." width="1929" height="1525" loading="lazy" decoding="async"><span>View the full architecture</span></button>
 <figcaption>The full system, drawn from the code I wrote: offline ingestion and indexing, online hybrid retrieval, then context building and streamed generation.</figcaption></figure>
 <a class="btn" href="https://github.com/Jayavardhan-3000/Lotus-Production-style-RAG-pipeline" target="_blank" rel="noopener">View on GitHub</a>
 </article>
@@ -298,13 +304,16 @@ function clear(i){segs[i].g.classList.remove('hv');const t=tgt(i);t&&t.classList
 function go(i){hovIdx=null;i?tgt(i).scrollIntoView({behavior:still?'auto':'smooth'}):scrollTo({top:0,behavior:still?'auto':'smooth'});open=false;lay()}
 segs.forEach((s,i)=>{const e=()=>{auto=false;clearTimeout(s.t);if(hovIdx!=null&&hovIdx!==i)clear(hovIdx);hovIdx=i;show(i)},l=()=>{s.t=setTimeout(()=>{if(hovIdx===i){hovIdx=null;clear(i)}},70)};
 s.h.onpointerenter=ev=>{if(ev.pointerType!=='touch')e()};s.h.onpointerleave=ev=>{if(ev.pointerType!=='touch')l()};s.h.onfocus=e;s.h.onblur=l;s.h.onclick=()=>go(i);s.h.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(i)}}});
-function lay(){const W=innerWidth,H=innerHeight,r=A.getBoundingClientRect(),sy=scrollY,ax=r.left+r.width/2,ay=r.top+sy+r.height/2,as=r.width/320,ds=W<600?.36:.42,t=clamp(sy/(H*.5),0,1),e=t*t*(3-2*t);p0=t;let s,cx,cy;
-if(open&&docked()){s=.9;cx=W-18-144;cy=H-18-144}else{if(open)open=false;s=lerp(as,ds,e);if(hov&&docked())s*=1.14;cx=lerp(ax,W-14-160*s,e);cy=lerp(ay,H-14-160*s,e)}
+let G={W:innerWidth,H:innerHeight,ax:0,ay:0,as:1,tops:[0],docH:1},lastC=-1;
+function measure(){const r=A.getBoundingClientRect(),sy=scrollY;G.W=innerWidth;G.H=innerHeight;G.ax=r.left+r.width/2;G.ay=r.top+sy+r.height/2;G.as=r.width/320;G.tops=[0];for(let i=1;i<n;i++)G.tops[i]=tgt(i).getBoundingClientRect().top+sy;G.docH=document.documentElement.scrollHeight;lay()}
+function lay(){const W=G.W,H=G.H,sy=scrollY,ds=W<600?.36:.42,t=clamp(sy/(H*.5),0,1),e=t*t*(3-2*t);p0=t;let s,cx,cy;
+if(open&&docked()){s=.9;cx=W-18-144;cy=H-18-144}else{if(open)open=false;s=lerp(G.as,ds,e);if(hov&&docked())s*=1.14;cx=lerp(G.ax,W-14-160*s,e);cy=lerp(G.ay,H-14-160*s,e)}
 cx0=cx;cy0=cy;dial.style.transform=`translate(${cx-160}px,${cy-160}px) scale(${s})`;dial.classList.toggle('open',open);dial.classList.toggle('dk',docked());curS=s;
 if(hovIdx==null)hub(null);
-let c=0;for(let i=1;i<n;i++)if(tgt(i).getBoundingClientRect().top<H*.4)c=i;cur=c;if(hovIdx==null&&!segs.some(x=>x.g.classList.contains('hv')))glow(c);
-segs.forEach((x,i)=>x.p.classList.toggle('on',i===c&&c>0));
-const C=2*Math.PI*151,pr=clamp(sy/Math.max(1,document.documentElement.scrollHeight-H),0,1);prg.setAttribute('stroke-dasharray',`${pr*C} ${C}`)}
+let c=0;for(let i=1;i<n;i++)if(G.tops[i]-sy<H*.4)c=i;cur=c;if(hovIdx==null&&!segs.some(x=>x.g.classList.contains('hv')))glow(c);
+if(c!==lastC){lastC=c;segs.forEach((x,i)=>x.p.classList.toggle('on',i===c&&c>0))}
+A.classList.toggle('sc',sy>8);
+const C=2*Math.PI*151,pr=clamp(sy/Math.max(1,G.docH-H),0,1);prg.setAttribute('stroke-dasharray',`${(pr*C).toFixed(1)} ${C.toFixed(1)}`)}
 dial.addEventListener('pointerenter',ev=>{if(ev.pointerType==='touch')return;clearTimeout(lt);hov=true;if(docked())open=true;lay()});
 dial.addEventListener('pointerleave',ev=>{if(ev.pointerType==='touch')return;hov=false;lt=setTimeout(()=>{open=false;lay()},240)});
 dial.addEventListener('click',e=>{if(sup){sup=false;e.stopPropagation();e.preventDefault();return}if(docked()&&!open){open=true;lay();e.stopPropagation();e.preventDefault()}},true);
@@ -318,12 +327,14 @@ if(d.moved){hold();if(d.sel!=null){clear(d.sel);go(d.sel)}else{hovIdx=null;open=
 dial.addEventListener('pointercancel',e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.sel!=null)clear(drag.sel);hovIdx=null;drag=null;open=false;lay()});
 dial.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('click',e=>{if(open&&!dial.contains(e.target)){open=false;lay()}});
-addEventListener('scroll',lay,{passive:true});addEventListener('resize',lay);lay();
-if(document.fonts)document.fonts.ready.then(lay);
+let mq=0,tk=0;const meas=()=>{if(mq)return;mq=requestAnimationFrame(()=>{mq=0;measure()})};
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;lay()})},{passive:true});
+addEventListener('resize',meas);addEventListener('load',meas);measure();
+if(document.fonts)document.fonts.ready.then(meas);if(window.ResizeObserver)new ResizeObserver(meas).observe(document.body);
 if(!still)setInterval(()=>{if(!auto||docked()||document.hidden)return;const i=1+(scanI++%7);show(i);setTimeout(()=>{if(auto)clear(i)},1500)},2300);var scanI=0;
 
 /* pointer: aurora + dimensional tilt */
-let raf=0;addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+let raf=0;addEventListener('pointermove',e=>{if(raf||e.pointerType==='touch')return;raf=requestAnimationFrame(()=>{raf=0;
 R.style.setProperty('--px',e.clientX+'px');R.style.setProperty('--py',e.clientY+'px');
 tilt.style.transform=docked()?'':`rotateX(${clamp((cy0-e.clientY)/innerHeight*20,-14,14)}deg) rotateY(${clamp((e.clientX-cx0)/innerWidth*20,-14,14)}deg)`;
 const s=e.target.closest&&e.target.closest('[data-sp]');if(s){const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}})});
